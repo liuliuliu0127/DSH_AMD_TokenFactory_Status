@@ -1,0 +1,23 @@
+{
+  "name": "dsh-amd-radeon-status",
+  "version": "0.5.7",
+  "private": false,
+  "description": "AMD Radeon Cloud model status overlay: fleet load (idle/busy/at capacity) + daily usage progress for providers routed to developer.amd.com.cn",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT",
+  "author": "liuliuliu0127"
+}

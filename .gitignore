@@ -1,0 +1,21 @@
+# 运行时/调试产物
+*.log
+*.bak
+*.bak-*
+
+# Agent 工作区内部（会话记录、临时文件）
+.workbuddy/
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+
+# 调研/探测材料（probe 脚本、页面快照、工作笔记）——本地保留，不进发布仓库
+research/
+
+# 依赖：仅忽略插件里可重装的外部依赖缓存；
+# dsh-amd-radeon-status/node_modules 是**故意提交**的 vendored 依赖
+# （link 安装后 Node 按工作区真实路径解析，需要 @deepseek-ai/schemastery 等）。
+node_modules/
+!dsh-amd-radeon-status/node_modules/
+!dsh-amd-radeon-status/node_modules/**
