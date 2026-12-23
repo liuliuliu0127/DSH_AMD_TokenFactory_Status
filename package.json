@@ -1,8 +1,13 @@
 {
   "name": "dsh-amd-tokenfactory-status",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "private": false,
   "description": "AMD Radeon TokenFactory model status overlay: fleet load (idle/busy/at capacity) + daily usage progress for providers routed to developer.amd.com.cn",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liuliuliu0127/DSH_AMD_TokenFactory_Status.git"
+  },
+  "homepage": "https://github.com/liuliuliu0127/DSH_AMD_TokenFactory_Status#readme",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
