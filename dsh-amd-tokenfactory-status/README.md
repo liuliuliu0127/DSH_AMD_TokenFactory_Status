@@ -2,9 +2,9 @@
 
 **[中文](#中文) ｜ [English](#english)**
 
-A [DeepSeek Harness](https://deepseek.com) (dsh) plugin that shows AMD Radeon Cloud model status,
+A [DeepSeek Harness](https://deepseek.com) (dsh) plugin that shows AMD Radeon TokenFactory model status,
 daily usage / Token Factory credit tier, and per-model prices in a floating card.
-dsh 插件：AMD Radeon Cloud 模型繁忙度、每日用量 / 积分兑换档位、模型价格悬浮卡片。
+dsh 插件：AMD Radeon TokenFactory 模型繁忙度、每日用量 / 积分兑换档位、模型价格悬浮卡片。
 
 ---
 
@@ -12,7 +12,7 @@ dsh 插件：AMD Radeon Cloud 模型繁忙度、每日用量 / 积分兑换档�
 
 ### 这是什么
 
-当当前会话选用的模型属于 AMD Radeon Cloud（`https://developer.amd.com.cn/radeon/api/v1`）对应的
+当当前会话选用的模型属于 AMD Radeon TokenFactory（`https://developer.amd.com.cn/radeon/api/v1`）对应的
 provider 时，在会话右下角显示一张可拖动的小卡片：
 
 - **模型繁忙度**：空闲 / 繁忙 / 满载（At capacity）+ 利用率%
@@ -27,12 +27,12 @@ provider 时，在会话右下角显示一张可拖动的小卡片：
 ```
 折叠药丸（可拖动，点击展开）：
 ┌──────────────────────────────────┐
-│    AMD Radeon Cloud              │
+│    AMD Radeon TokenFactory              │
 │ ●  86.8% | 用量 12.3%  未兑换 基础 │
 └──────────────────────────────────┘
 
 展开卡片：
-AMD Radeon Cloud              更新于 8 秒前   ↻  ⚙  —
+AMD Radeon TokenFactory              更新于 8 秒前   ↻  ⚙  —
 ● DeepSeek-V4.1-Flash
   入 0.28 · 出 0.56 · 缓存 0.0056 pts / 1M tokens
   满载 At capacity                            100.0%
@@ -207,7 +207,7 @@ MIT（见 [LICENSE](./LICENSE)）。
 
 ### What it is
 
-When the model selected in the current session belongs to an AMD Radeon Cloud provider
+When the model selected in the current session belongs to an AMD Radeon TokenFactory provider
 (`https://developer.amd.com.cn/radeon/api/v1`), this plugin shows a draggable status card in the
 bottom-right corner of the conversation:
 
@@ -226,12 +226,12 @@ bottom-right corner of the conversation:
 ```
 Collapsed pill (draggable, click to expand):
 ┌──────────────────────────────────┐
-│    AMD Radeon Cloud              │
+│    AMD Radeon TokenFactory              │
 │ ●  86.8% | usage 12.3%  off  base│
 └──────────────────────────────────┘
 
 Expanded card:
-AMD Radeon Cloud              8s ago   ↻  ⚙  —
+AMD Radeon TokenFactory              8s ago   ↻  ⚙  —
 ● DeepSeek-V4.1-Flash
   in 0.28 · out 0.56 · cache 0.0056 pts / 1M tokens
   At capacity                                 100.0%

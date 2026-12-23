@@ -3,7 +3,7 @@
 **中文** ｜ [English](#english)
 
 本仓库的目标产物是 **[`dsh-amd-tokenfactory-status/`](./dsh-amd-tokenfactory-status)** —— 一个 DeepSeek Harness
-（dsh 0.2.x）插件：当会话选用 AMD Radeon Cloud 模型时，在右下角显示模型繁忙度、每日用量、
+（dsh 0.2.x）插件：当会话选用 AMD Radeon TokenFactory 模型时，在右下角显示模型繁忙度、每日用量、
 Token Factory 积分兑换档位与模型价格。
 
 - 插件说明、安装步骤、配置项、隐私说明、常见问题：**[dsh-amd-tokenfactory-status/README.md](./dsh-amd-tokenfactory-status/README.md)**（中英双语）
@@ -34,7 +34,7 @@ Token Factory 积分兑换档位与模型价格。
 ## English
 
 The deliverable of this workspace is **[`dsh-amd-tokenfactory-status/`](./dsh-amd-tokenfactory-status)** — a
-plugin for DeepSeek Harness (dsh 0.2.x) that overlays a card with AMD Radeon Cloud model load,
+plugin for DeepSeek Harness (dsh 0.2.x) that overlays a card with AMD Radeon TokenFactory model load,
 daily usage, Token Factory credit tier and per-model prices.
 
 - Plugin documentation, installation, configuration, privacy notes and FAQ:

@@ -1,7 +1,7 @@
 /**
  * dsh-amd-tokenfactory-status — host half.
  *
- * Polls the AMD Radeon Cloud status endpoints server-side (the browser half
+ * Polls the AMD Radeon TokenFactory status endpoints server-side (the browser half
  * would be blocked by CORS) and answers the client half through a named
  * webServer route:
  *

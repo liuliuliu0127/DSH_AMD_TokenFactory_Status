@@ -6,7 +6,7 @@
  *
  * 1. conversation.input.overlay (session scope): a draggable, collapsible
  *    bottom-right card shown while the session's selected model belongs to an
- *    AMD Radeon Cloud provider — fleet load (空闲/繁忙/满载 + %) and daily
+ *    AMD Radeon TokenFactory provider — fleet load (空闲/繁忙/满载 + %) and daily
  *    usage (今日已用 aaaa pts / bbbb pts) as progress bars, plus a tier/credits
  *    block that links into the official Token Factory page.
  *    for credentials. Data comes from the host route /api/amd-tokenfactory-status.
@@ -28,7 +28,7 @@ window.__ModuleLoader__.load({
     var e = React.createElement;
 
     var ROUTE = "/api/amd-tokenfactory-status";
-    var PLUGIN_VERSION = "0.6.0"; // reported by the boot beacons below
+    var PLUGIN_VERSION = "0.6.1"; // reported by the boot beacons below
     var POLL_MS = 10000;
     var COLLAPSE_KEY = "amd-tokenfactory-status.collapsed";
     var PILL_KEY = "amd-tokenfactory-status.pill";
@@ -102,7 +102,7 @@ window.__ModuleLoader__.load({
     var STATE_LABELS_ZH = { idle: "空闲", busy: "繁忙", full: "满载" };
 
     var ZH = {
-      cardTitle: "AMD Radeon Cloud 状态",
+      cardTitle: "AMD Radeon TokenFactory 状态",
       cardDescription: "选用 AMD 云模型时，在右下角悬浮卡片中显示模型繁忙程度与每日用量进度条。",
       enabledLabel: "启用悬浮卡片",
       apiKeyLabel: "API Key",
@@ -122,7 +122,7 @@ window.__ModuleLoader__.load({
       panelHint: "保存后约 10 秒内生效；也可以在 设置 → 插件 中修改。",
     };
     var EN = {
-      cardTitle: "AMD Radeon Cloud status",
+      cardTitle: "AMD Radeon TokenFactory status",
       cardDescription: "Shows fleet load and the daily usage bar for AMD cloud models in a floating card.",
       enabledLabel: "Enable floating card",
       apiKeyLabel: "API key",
@@ -1042,7 +1042,7 @@ window.__ModuleLoader__.load({
             e("span", {
               // Same type as the expanded card's header: 11px / 700 / .02em / #667085.
               style: { fontWeight: 700, fontSize: 11, color: "#667085", letterSpacing: ".02em", whiteSpace: "nowrap" },
-            }, "AMD Radeon Cloud")),
+            }, "AMD Radeon TokenFactory")),
           // line 2: status dot + utilization | usage + tier/switch chips
           e("span", { style: { display: "flex", alignItems: "center", gap: 6 } },
             e("span", {
@@ -1126,7 +1126,7 @@ window.__ModuleLoader__.load({
           onPointerDown: drag.onHandlePointerDown,
           style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, cursor: "grab", userSelect: "none", touchAction: "none" },
         },
-          e("span", { style: { fontWeight: 700, fontSize: 11, color: "#667085", letterSpacing: ".02em" } }, "AMD Radeon Cloud"),
+          e("span", { style: { fontWeight: 700, fontSize: 11, color: "#667085", letterSpacing: ".02em" } }, "AMD Radeon TokenFactory"),
           e("span", { style: { display: "flex", alignItems: "center", gap: 8 } },
             e("span", {
               style: { fontSize: 10, color: refreshing ? "#1570ef" : dataAt && now - dataAt > 120000 ? "#b54708" : "#98a2b3" },

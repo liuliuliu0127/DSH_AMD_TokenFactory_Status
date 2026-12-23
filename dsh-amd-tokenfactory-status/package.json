@@ -1,8 +1,8 @@
 {
   "name": "dsh-amd-tokenfactory-status",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": false,
-  "description": "AMD Radeon Cloud model status overlay: fleet load (idle/busy/at capacity) + daily usage progress for providers routed to developer.amd.com.cn",
+  "description": "AMD Radeon TokenFactory model status overlay: fleet load (idle/busy/at capacity) + daily usage progress for providers routed to developer.amd.com.cn",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
