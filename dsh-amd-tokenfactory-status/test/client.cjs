@@ -246,9 +246,9 @@ for (const r of results) {
   const item = r.registrations.find((x) => x.def.name === 'plugins.bundle.config');
 
   if (r.label.indexOf('rc2') === 0) {
-    check(!!item && item.def.key === 'dsh-amd-radeon-status', 'plugins.bundle.config card keyed by package name (Installed plugins page)');
+    check(!!item && item.def.key === 'dsh-amd-tokenfactory-status', 'plugins.bundle.config card keyed by package name (Installed plugins page)');
     check(!!item && typeof item.def.locale === 'string', 'bundle config card carries a locale namespace');
-    check((r.credCalls || []).some((c) => c === 'whileServed:amd-radeon-status'),
+    check((r.credCalls || []).some((c) => c === 'whileServed:amd-tokenfactory-status'),
       'bundle config card is gated by configForms.whileServed');
     if (item) {
       const itemInjected = item.def.inject();
@@ -265,9 +265,9 @@ for (const r of results) {
   for (const name of r.exports.inject) {
     check(CLIENT_SERVICES_202.includes(name), 'injected service "' + name + '" exists in 0.2.0-rc.2');
   }
-  check(!!overlay && overlay.def.id === 'amd-radeon-status', 'overlay registered with id');
-  check(!!card && card.def.key === 'amd-radeon-status', 'settings.plugin.item card registered (0.1.x slot)');
-  check(!!tab && tab.def.id === 'amd-radeon-status', 'settings.plugins.tab registered with required id');
+  check(!!overlay && overlay.def.id === 'amd-tokenfactory-status', 'overlay registered with id');
+  check(!!card && card.def.key === 'amd-tokenfactory-status', 'settings.plugin.item card registered (0.1.x slot)');
+  check(!!tab && tab.def.id === 'amd-tokenfactory-status', 'settings.plugins.tab registered with required id');
   check(!!tab && typeof tab.def.label === 'function', 'tab label is a thunk (list slot contract)');
   check(!!tab && typeof tab.def.locale === 'string', 'tab carries a locale namespace');
 

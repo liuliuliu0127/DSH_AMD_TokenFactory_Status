@@ -1,5 +1,5 @@
 /**
- * dsh-amd-radeon-status — client half (hand-written ModuleLoader bundle, the
+ * dsh-amd-tokenfactory-status — client half (hand-written ModuleLoader bundle, the
  * same wire format the bundled packages ship; no build step needed).
  *
  * Two surfaces:
@@ -9,15 +9,15 @@
  *    AMD Radeon Cloud provider — fleet load (空闲/繁忙/满载 + %) and daily
  *    usage (今日已用 aaaa pts / bbbb pts) as progress bars, plus a tier/credits
  *    block that links into the official Token Factory page.
- *    for credentials. Data comes from the host route /api/amd-radeon-status.
+ *    for credentials. Data comes from the host route /api/amd-tokenfactory-status.
  *
- * 2. settings.plugin.item (key "amd-radeon-status"): a card in 设置 → 插件
+ * 2. settings.plugin.item (key "amd-tokenfactory-status"): a card in 设置 → 插件
  *    like the official ones — enable toggle, API key (written through the
  *    credentials domain, same store the Models page uses) and portal cookie
  *    (written to the settings user layer, $DSH_HOME/settings.yaml).
  */
 window.__ModuleLoader__.load({
-  id: "dsh-amd-radeon-status",
+  id: "dsh-amd-tokenfactory-status",
   factory: (require) => {
     var module = { exports: {} };
     var exports = module.exports;
@@ -27,11 +27,11 @@ window.__ModuleLoader__.load({
     try { ReactDOM = require("react-dom"); } catch (err) { ReactDOM = null; }
     var e = React.createElement;
 
-    var ROUTE = "/api/amd-radeon-status";
-    var PLUGIN_VERSION = "0.5.7"; // reported by the boot beacons below
+    var ROUTE = "/api/amd-tokenfactory-status";
+    var PLUGIN_VERSION = "0.6.0"; // reported by the boot beacons below
     var POLL_MS = 10000;
-    var COLLAPSE_KEY = "amd-radeon-status.collapsed";
-    var PILL_KEY = "amd-radeon-status.pill";
+    var COLLAPSE_KEY = "amd-tokenfactory-status.collapsed";
+    var PILL_KEY = "amd-tokenfactory-status.pill";
     // 状态点常驻（不再可配）；其余四项可独立显隐。
     var PILL_DEFAULTS = { load: true, usage: true, switchOn: true, tier: true };
 
@@ -48,8 +48,8 @@ window.__ModuleLoader__.load({
         };
       } catch (err) { return Object.assign({}, PILL_DEFAULTS); }
     }
-    var REFRESH_KEY = "amd-radeon-status.refresh";
-    var REFRESH_EVENT = "amd-radeon-status.refresh-changed";
+    var REFRESH_KEY = "amd-tokenfactory-status.refresh";
+    var REFRESH_EVENT = "amd-tokenfactory-status.refresh-changed";
     var REFRESH_MIN = 10;
     var REFRESH_MAX = 600;
     function clampRefresh(sec) {
@@ -75,7 +75,7 @@ window.__ModuleLoader__.load({
     }
 
 
-    var PILL_EVENT = "amd-radeon-status.pill-changed";
+    var PILL_EVENT = "amd-tokenfactory-status.pill-changed";
     function savePillPrefs(prefs) {
       try { localStorage.setItem(PILL_KEY, JSON.stringify(prefs)); } catch (err) {}
       try { window.dispatchEvent(new CustomEvent(PILL_EVENT)); } catch (err) {}
@@ -93,9 +93,9 @@ window.__ModuleLoader__.load({
 
     var TOKENFACTORY_URL = "https://developer.amd.com.cn/radeon/tokenfactory";
     var ACTIVITY_URL = "https://developer.amd.com.cn/radeon/activity?ui=new";
-    var POS_KEY = "amd-radeon-status.pos";
-    var SETTING_NS = "amd-radeon-status"; // settings namespace + slot key
-    var DICT_NS = "amd-radeon-status"; // locale dictionary namespace
+    var POS_KEY = "amd-tokenfactory-status.pos";
+    var SETTING_NS = "amd-tokenfactory-status"; // settings namespace + slot key
+    var DICT_NS = "amd-tokenfactory-status"; // locale dictionary namespace
     var DEFAULT_KEY_REF = "AMD_CLOUD_API_KEY";
 
     var STATE_COLORS = { idle: "#12b76a", busy: "#f79009", full: "#d92d20" };
@@ -257,7 +257,7 @@ window.__ModuleLoader__.load({
     }
 
     /**
-     * Settings bridge: one binding of the `amd-radeon-status` namespace plus
+     * Settings bridge: one binding of the `amd-tokenfactory-status` namespace plus
      * the credentials wire face, kept for the settings toggle writability check
      * (no credential inputs are shown to the user any more).
      * the settings-page card. Everything is optional and resolved on demand —
@@ -1339,7 +1339,7 @@ window.__ModuleLoader__.load({
     function apply(ctx) {
       // The shell audits every loader entry once boot settles and fails the
       // WHOLE web boot when one of them is not active:
-      //   "web boot: 1 entry did not activate / dsh-amd-radeon-status: failed"
+      //   "web boot: 1 entry did not activate / dsh-amd-tokenfactory-status: failed"
       // (dsh-web-frontend index bundle, assertEntriesActive). Nothing this
       // plugin does may therefore escape: report the failure to the host log
       // and degrade instead of taking the whole application down.
@@ -1367,7 +1367,7 @@ window.__ModuleLoader__.load({
           var locale = lazy(ctx, "locale");
           if (locale && typeof locale.register === "function") {
             try {
-              ctx.effect(function () { return locale.register(DICT_NS, { zh: ZH, en: EN }); }, "amd-radeon-status: dictionaries");
+              ctx.effect(function () { return locale.register(DICT_NS, { zh: ZH, en: EN }); }, "amd-tokenfactory-status: dictionaries");
               localeRegistered = true;
               changed = true;
             } catch (err) { /* fall back to the built-in dictionary */ }
@@ -1385,7 +1385,7 @@ window.__ModuleLoader__.load({
               try {
                 ctx.effect(function () {
                   return remote.$on(eventName, function () { bridge.refreshCredential(); });
-                }, "amd-radeon-status: " + eventName);
+                }, "amd-tokenfactory-status: " + eventName);
                 bound += 1;
               } catch (err) { /* not in this build's allowlist */ }
             }
@@ -1433,7 +1433,7 @@ window.__ModuleLoader__.load({
 
       // Floating status card (session scope: the slot injects sessionId).
       surface("conversation.input.overlay", {
-        id: "amd-radeon-status",
+        id: "amd-tokenfactory-status",
         order: 100,
         inject: function (sessionId) { return { sessionId: sessionId, bridge: bridge }; },
       }, function AmdRadeonStatusEntry(props) {
@@ -1462,7 +1462,7 @@ window.__ModuleLoader__.load({
       // 设置 → 插件 tab (0.2.x): the plugins section hosts feature-owned tabs,
       // so this is where our card lives on current builds.
       surface("settings.plugins.tab", {
-        id: "amd-radeon-status",
+        id: "amd-tokenfactory-status",
         order: 50,
         label: function () { return pickLabel("cardTitle"); },
         locale: DICT_NS,
@@ -1477,7 +1477,7 @@ window.__ModuleLoader__.load({
       });
 
       // 插件页的配置卡：挂到 `plugins.bundle.config`（key = 包名），渲染在
-      // 「插件 → 已安装插件 → dsh-amd-radeon-status」详情页里。
+      // 「插件 → 已安装插件 → dsh-amd-tokenfactory-status」详情页里。
       //
       // 不要用 `plugins.item`：那个 list slot 是 app 自己的内置插件
       // (shell / agent-loop / web-search …) 用的，注册进去会出现在
@@ -1493,7 +1493,7 @@ window.__ModuleLoader__.load({
               return ctx.slots.inject("plugins.bundle.config", function () {
                 return ctx.slots.register({
                   name: "plugins.bundle.config",
-                  key: "dsh-amd-radeon-status",
+                  key: "dsh-amd-tokenfactory-status",
                   locale: DICT_NS,
                   inject: function () { return { bridge: bridge }; },
                 }, function AmdRadeonStatusBundleConfig(props) {
@@ -1506,7 +1506,7 @@ window.__ModuleLoader__.load({
                 });
               });
             });
-          }, "amd-radeon-status: bundle config card");
+          }, "amd-tokenfactory-status: bundle config card");
           ping("stage", "ok=bundle.config");
         } else {
           ping("stage", "skip=bundle.config");

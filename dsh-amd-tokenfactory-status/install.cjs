@@ -1,13 +1,13 @@
 // Copy this plugin folder into a dsh profile's node_modules (idempotent).
 // Usage:  node install.cjs [profile] [destDir]
-// Defaults: profile 'desktop', dest $DSH_HOME/profiles/<profile>/node_modules/dsh-amd-radeon-status
+// Defaults: profile 'desktop', dest $DSH_HOME/profiles/<profile>/node_modules/dsh-amd-tokenfactory-status
 // ($DSH_HOME defaults to ~/.dsh). Prefer the link install described in README.md.
 const fs = require('fs'), os = require('os'), path = require('path');
 
 const SRC = __dirname;
 const profile = process.argv[2] || process.env.DSH_PROFILE || 'desktop';
 const home = process.env.DSH_HOME || path.join(os.homedir(), '.dsh');
-const DST = process.argv[3] || path.join(home, 'profiles', profile, 'node_modules', 'dsh-amd-radeon-status');
+const DST = process.argv[3] || path.join(home, 'profiles', profile, 'node_modules', 'dsh-amd-tokenfactory-status');
 
 fs.mkdirSync(path.dirname(DST), { recursive: true });
 fs.cpSync(SRC, DST, { recursive: true });

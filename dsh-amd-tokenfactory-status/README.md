@@ -1,4 +1,4 @@
-# dsh-amd-radeon-status
+# dsh-amd-tokenfactory-status
 
 **[中文](#中文) ｜ [English](#english)**
 
@@ -70,10 +70,10 @@ AMD Radeon Cloud              更新于 8 秒前   ↻  ⚙  —
 
 | 键 | 说明 |
 | --- | --- |
-| `amd-radeon-status.collapsed` | 折叠状态 |
-| `amd-radeon-status.pos` | 卡片位置 |
-| `amd-radeon-status.pill` | 药丸显示项：`{load, usage, switchOn, tier}`（状态点与品牌常驻） |
-| `amd-radeon-status.refresh` | 刷新间隔（**10–600 秒**，默认 10） |
+| `amd-tokenfactory-status.collapsed` | 折叠状态 |
+| `amd-tokenfactory-status.pos` | 卡片位置 |
+| `amd-tokenfactory-status.pill` | 药丸显示项：`{load, usage, switchOn, tier}`（状态点与品牌常驻） |
+| `amd-tokenfactory-status.refresh` | 刷新间隔（**10–600 秒**，默认 10） |
 
 卡片头部「更新于」取舰队、用量、档位三者时间戳中**最旧**的一个；超过 2 分钟变橙色，悬停可看分项时间。
 卡片请求路由会附带 `maxAge`；宿主据此做节流补拉（单飞合并，避免重复请求）。
@@ -92,7 +92,7 @@ AMD Radeon Cloud              更新于 8 秒前   ↻  ⚙  —
 ```bash
 # Windows（在已安装 DeepSeek Harness 的机器上）
 "%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" \
-  plugin --profile desktop add "link:/absolute/path/to/dsh-amd-radeon-status"
+  plugin --profile desktop add "link:/absolute/path/to/dsh-amd-tokenfactory-status"
 ```
 
 ```bash
@@ -102,7 +102,7 @@ AMD Radeon Cloud              更新于 8 秒前   ↻  ⚙  —
 
 安装后：
 
-- `profile/node_modules/dsh-amd-radeon-status` 是指向本目录的符号链接，profile 的依赖和
+- `profile/node_modules/dsh-amd-tokenfactory-status` 是指向本目录的符号链接，profile 的依赖和
   `dsh.profile.bundles` 会自动加入该包；
 - 修改本目录源码后，client 半可热重载（或 `Ctrl+R`），**host 半改动需重启应用**；
 - 之后在插件页安装/更新其它插件不会被 pnpm 清理掉。
@@ -114,14 +114,14 @@ AMD Radeon Cloud              更新于 8 秒前   ↻  ⚙  —
 **方式二：复制目录（仅作回退）**
 
 ```bash
-node install.cjs            # 默认复制到 ~/.dsh/profiles/desktop/node_modules/dsh-amd-radeon-status
+node install.cjs            # 默认复制到 ~/.dsh/profiles/desktop/node_modules/dsh-amd-tokenfactory-status
 node install.cjs myprofile  # 指定 profile
 ```
 
 注意：复制方式不是受管依赖，以后在插件页安装/更新其他插件时可能被 pnpm 清理。
 且需要通过 profile 的 patch 文件或插件页注册条目后才生效，不推荐日常使用。
 
-### 配置项（settings 命名空间 `amd-radeon-status`）
+### 配置项（settings 命名空间 `amd-tokenfactory-status`）
 
 | 字段 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -158,7 +158,7 @@ node install.cjs myprofile  # 指定 profile
 
 宿主半会写 JSONL 日志：
 
-- 路径：`$DSH_HOME/amd-radeon-status.log`（默认 `~/.dsh/amd-radeon-status.log`）；
+- 路径：`$DSH_HOME/amd-tokenfactory-status.log`（默认 `~/.dsh/amd-tokenfactory-status.log`）；
   可用环境变量 `DSH_AMD_STATUS_LOG` 覆盖
 - 常用事件：`apply-enter`（宿主插件生效）、`host-loaded`（路由就绪）、
   `settings-schema-only`（0.2.x 正常：设置表单由导出的 Config 生成）、
@@ -192,7 +192,7 @@ node test/host.mjs     # mock cordis ctx + 真实请求 AMD 接口（约 30 秒�
 在「插件」页卸载，或：
 
 ```bash
-dsh plugin --profile desktop remove dsh-amd-radeon-status
+dsh plugin --profile desktop remove dsh-amd-tokenfactory-status
 ```
 
 然后重启应用。如 `profile/package.json` 的 `dsh.profile.bundles` 中仍残留该包名，请一并移除。
@@ -274,10 +274,10 @@ AMD Radeon Cloud              8s ago   ↻  ⚙  —
 
 | Key | Meaning |
 | --- | --- |
-| `amd-radeon-status.collapsed` | collapsed state |
-| `amd-radeon-status.pos` | card position |
-| `amd-radeon-status.pill` | pill items: `{load, usage, switchOn, tier}` (dot and brand are always shown) |
-| `amd-radeon-status.refresh` | refresh interval (**10–600 s**, default 10) |
+| `amd-tokenfactory-status.collapsed` | collapsed state |
+| `amd-tokenfactory-status.pos` | card position |
+| `amd-tokenfactory-status.pill` | pill items: `{load, usage, switchOn, tier}` (dot and brand are always shown) |
+| `amd-tokenfactory-status.refresh` | refresh interval (**10–600 s**, default 10) |
 
 The card's "updated" age uses the **oldest** of fleet / usage / tier timestamps; it turns orange
 after 2 minutes and the tooltip lists each one. The client passes `maxAge` to the host route,
@@ -298,7 +298,7 @@ Use the dsh CLI (same pnpm mechanism as "Plugins → Add plugin → local direct
 ```bash
 # Windows
 "%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" \
-  plugin --profile desktop add "link:/absolute/path/to/dsh-amd-radeon-status"
+  plugin --profile desktop add "link:/absolute/path/to/dsh-amd-tokenfactory-status"
 ```
 
 ```text
@@ -318,7 +318,7 @@ an app restart**.
 **Option 2: copy install (fallback only)**
 
 ```bash
-node install.cjs            # copies into ~/.dsh/profiles/desktop/node_modules/dsh-amd-radeon-status
+node install.cjs            # copies into ~/.dsh/profiles/desktop/node_modules/dsh-amd-tokenfactory-status
 node install.cjs myprofile  # explicit profile
 ```
 
@@ -326,7 +326,7 @@ Copied folders are not pnpm-managed and may be pruned when other plugins are ins
 through the plugin page. Registering the entry through the plugin page or profile patch is also
 required, so this is not the recommended path.
 
-### Settings (`amd-radeon-status` namespace)
+### Settings (`amd-tokenfactory-status` namespace)
 
 | Field | Default | Description |
 | --- | --- | --- |
@@ -361,8 +361,8 @@ required, so this is not the recommended path.
 
 ### Troubleshooting
 
-Host writes JSONL diagnostics to `$DSH_HOME/amd-radeon-status.log` (default
-`~/.dsh/amd-radeon-status.log`, override with `DSH_AMD_STATUS_LOG`). Useful events:
+Host writes JSONL diagnostics to `$DSH_HOME/amd-tokenfactory-status.log` (default
+`~/.dsh/amd-tokenfactory-status.log`, override with `DSH_AMD_STATUS_LOG`). Useful events:
 `apply-enter`, `host-loaded`, `settings-schema-only` (normal on 0.2.x), `settings-register-failed`,
 `credits-values`, `catalog-loaded {models:N}`.
 
@@ -393,7 +393,7 @@ node test/host.mjs     # mock cordis ctx + live AMD requests (~30s, needs networ
 Remove it from the Plugins page or run:
 
 ```bash
-dsh plugin --profile desktop remove dsh-amd-radeon-status
+dsh plugin --profile desktop remove dsh-amd-tokenfactory-status
 ```
 
 Then restart the app. If the package name is still listed in `dsh.profile.bundles` of the profile

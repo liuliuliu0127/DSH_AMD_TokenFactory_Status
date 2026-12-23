@@ -93,14 +93,14 @@ apply(ctx, {
 for (let i = 0; i < 9; i++) {
   await new Promise((r) => setTimeout(r, 5000));
   const probe = { writeHead() {}, end(b) { this.body = b; } };
-  await routes.get("exact:/api/amd-radeon-status").handler(
-    { url: "/api/amd-radeon-status?provider=amd-cloud&model=DeepSeek-V4-Flash" }, probe);
+  await routes.get("exact:/api/amd-tokenfactory-status").handler(
+    { url: "/api/amd-tokenfactory-status?provider=amd-cloud&model=DeepSeek-V4-Flash" }, probe);
   const j = JSON.parse(probe.body);
   console.log(`poll wait ${(i + 1) * 5}s: loadState=${j.loadState} fleetError=${j.fleetError ?? "null"}`);
   if (j.loadState === "ok") break;
 }
 
-const route = routes.get("exact:/api/amd-radeon-status");
+const route = routes.get("exact:/api/amd-tokenfactory-status");
 if (!route) { console.error("FAIL: route not registered"); process.exit(1); }
 
 function fakeRes() {
@@ -113,7 +113,7 @@ function fakeRes() {
 
 // 1. 命中的 provider + 模型
 {
-  const req = { url: "/api/amd-radeon-status?provider=amd-cloud&model=DeepSeek-V4-Flash" };
+  const req = { url: "/api/amd-tokenfactory-status?provider=amd-cloud&model=DeepSeek-V4-Flash" };
   const res = fakeRes();
   await route.handler(req, res);
   const j = JSON.parse(res.body);
@@ -127,7 +127,7 @@ function fakeRes() {
 
 // 2. 未命中 provider
 {
-  const req = { url: "/api/amd-radeon-status?provider=deepseek-account&model=deepseek-flash" };
+  const req = { url: "/api/amd-tokenfactory-status?provider=deepseek-account&model=deepseek-flash" };
   const res = fakeRes();
   await route.handler(req, res);
   const j = JSON.parse(res.body);
@@ -137,7 +137,7 @@ function fakeRes() {
 
 // 3. 命中 provider 但模型不在 fleet
 {
-  const req = { url: "/api/amd-radeon-status?provider=amd-cloud&model=NoSuchModel-9" };
+  const req = { url: "/api/amd-tokenfactory-status?provider=amd-cloud&model=NoSuchModel-9" };
   const res = fakeRes();
   await route.handler(req, res);
   const j = JSON.parse(res.body);
@@ -151,7 +151,7 @@ function fakeRes() {
 // 这里只验证"默认 enabled=true 时命中"；开关本身由 0.2.x 的表单写入 config（见下方单独用例）。
 if (ctx.__testScope) {
   await ctx.__testScope.update({ enabled: false });
-  const req = { url: "/api/amd-radeon-status?provider=amd-cloud&model=DeepSeek-V4-Flash" };
+  const req = { url: "/api/amd-tokenfactory-status?provider=amd-cloud&model=DeepSeek-V4-Flash" };
   const res = fakeRes();
   await route.handler(req, res);
   const j = JSON.parse(res.body);
@@ -177,9 +177,9 @@ if (ctx.__testScope) {
     logger: { info() {}, warn() {} },
   };
   apply(ctx2, { enabled: false, providers: ["amd-cloud"], apiKeyEnv: "AMD_CLOUD_API_KEY" });
-  const r2 = routes2.get("/api/amd-radeon-status");
+  const r2 = routes2.get("/api/amd-tokenfactory-status");
   const res3 = fakeRes();
-  await r2.handler({ url: "/api/amd-radeon-status?provider=amd-cloud&model=DeepSeek-V4-Flash" }, res3);
+  await r2.handler({ url: "/api/amd-tokenfactory-status?provider=amd-cloud&model=DeepSeek-V4-Flash" }, res3);
   const j3 = JSON.parse(res3.body);
   console.log("== cold apply with enabled:false == matched:", j3.matched, "enabled:", j3.enabled, "(expect false/false)");
   if (j3.matched !== false || j3.enabled !== false) { console.error("FAIL: enabled:false in entry config was not honored"); process.exit(1); }

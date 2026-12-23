@@ -1,11 +1,11 @@
 /**
- * dsh-amd-radeon-status — host half.
+ * dsh-amd-tokenfactory-status — host half.
  *
  * Polls the AMD Radeon Cloud status endpoints server-side (the browser half
  * would be blocked by CORS) and answers the client half through a named
  * webServer route:
  *
- *   GET /api/amd-radeon-status?provider=<id>&model=<id>
+ *   GET /api/amd-tokenfactory-status?provider=<id>&model=<id>
  *     -> { matched, provider, model, load, loadState, fleet, fleetAt,
  *          fleetError, usage, usageAt, usageError, enabled, now }
  *
@@ -18,7 +18,7 @@
  *     Yields the "今日已用 aaaa pts / bbbb pts" numbers shown on the
  *     portal's activity/profile page.
  *
- * Settings: the plugin owns the `amd-radeon-status` settings namespace
+ * Settings: the plugin owns the `amd-tokenfactory-status` settings namespace
  * (registered via installSettingsSection), so it appears in 设置 → 插件 with
  * an enable toggle and credential fields. User-layer writes land in
  * $DSH_HOME/settings.yaml and apply live (onChange re-reads current()).
@@ -41,21 +41,21 @@ async function settingsModules() {
   return await import("@deepseek-ai/dsh-settings");
 }
 
-const name = "amd-radeon-status";
+const name = "amd-tokenfactory-status";
 const inject = ["webServer"];
 
-const ROUTE_PATH = "/api/amd-radeon-status";
-const SETTINGS_NAMESPACE_NAME = "amd-radeon-status";
+const ROUTE_PATH = "/api/amd-tokenfactory-status";
+const SETTINGS_NAMESPACE_NAME = "amd-tokenfactory-status";
 
 // Boot diagnostics: the desktop app ships no host log file, so the plugin
 // keeps its own. One JSON line per event; checked after an app restart to
 // prove the host half loaded and the client half reached the route.
-// Path: $DSH_AMD_STATUS_LOG, else $DSH_HOME/amd-radeon-status.log
+// Path: $DSH_AMD_STATUS_LOG, else $DSH_HOME/amd-tokenfactory-status.log
 // ($DSH_HOME defaults to ~/.dsh).
 const MARKER_LOG = (() => {
   if (process.env.DSH_AMD_STATUS_LOG) return process.env.DSH_AMD_STATUS_LOG;
   const home = process.env.DSH_HOME || join(homedir(), ".dsh");
-  return join(home, "amd-radeon-status.log");
+  return join(home, "amd-tokenfactory-status.log");
 })();
 async function mark(event, extra) {
   try {
@@ -145,7 +145,7 @@ const DEFAULTS = {
 };
 
 /**
- * Schema of the `amd-radeon-status` settings namespace. The composition entry
+ * Schema of the `amd-tokenfactory-status` settings namespace. The composition entry
  * config (cordis.patch.yml) is the base layer; the settings page writes the
  * user layer ($DSH_HOME/settings.yaml). Secrets ride the schema so `describe`
  * redacts them on the wire; the API key itself is normally written through
@@ -178,7 +178,7 @@ function buildConfigSchema(z) {
  * The plugin's cordis Config schema. Exporting it is what gives this entry a
  * settings form on 0.2.x — the Host reads `entry.fiber.runtime.Config` and
  * auto-generates the page under the entry id, which is also the key the client
- * half binds (`configForms.get("amd-radeon-status")`). cordis validates the
+ * half binds (`configForms.get("amd-tokenfactory-status")`). cordis validates the
  * composition entry config against it through the standard-schema interface, so
  * a schemastery instance from the profile's copy works with the app's own.
  */
@@ -974,12 +974,12 @@ function apply(ctx, rawConfig) {
     pollCredits().catch(() => {});
     pollCatalog().catch(() => {});
     startPollers();
-    ctx.logger?.info?.(`amd-radeon-status: serving ${ROUTE_PATH} for providers [${current().providers.join(", ")}]`);
+    ctx.logger?.info?.(`amd-tokenfactory-status: serving ${ROUTE_PATH} for providers [${current().providers.join(", ")}]`);
     return () => {
       disposeRoute();
       stopPollers();
     };
-  }, "amd-radeon-status: status route + pollers");
+  }, "amd-tokenfactory-status: status route + pollers");
 }
 
 export { apply, inject, name, Config };
